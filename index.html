@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#153E32" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مَنْسَك" />
+  <title>مَنْسَك — رفيق الطائف</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --primary: #153E32;
+      --primary-light: #1F5746;
+      --bg: #F5F3EE;
+      --card: #FFFFFF;
+      --text: #1E2522;
+      --muted: #6A736E;
+      --border: #E8E4DC;
+      --soft-bg: #F9F8F5;
+      --warn-bg: #FDF7EA;
+      --warn-border: #EAD6A8;
+      --warn-text: #7A5410;
+      --danger: #9B2C2C;
+      --success: #1B6B4D;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+    .hero {
+      background: var(--primary);
+      color: #fff;
+      padding: calc(18px + env(safe-area-inset-top)) 20px 24px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 4px 16px rgba(21, 62, 50, 0.16);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .badge-offline {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #E8F3EE;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .install-banner {
+      background: #EBF4F0;
+      border: 1px solid #C5DDD3;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .install-banner.show {
+      display: flex;
+    }
+    .install-banner-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .install-banner button {
+      width: auto;
+      padding: 10px 16px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .progress-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .progress-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .big-counter {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      direction: ltr;
+      display: inline-block;
+    }
+    .status-pill {
+      display: inline-block;
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .segments {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .segment {
+      height: 8px;
+      border-radius: 999px;
+      background: #E5E1D8;
+      transition: background 0.25s ease;
+    }
+    .segment.active {
+      background: var(--primary);
+    }
+    button, .file-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+      text-align: center;
+    }
+    button:active, .file-btn:active {
+      transform: scale(0.985);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+    .btn-soft {
+      background: var(--soft-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border: 1px solid #EBCACA;
+    }
+    .btn-recording {
+      background: var(--danger);
+      color: #fff;
+      animation: pulseRec 1.2s infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.78; }
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .wake-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .wake-toggle {
+      width: auto;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      border-radius: 999px;
+    }
+    .stations-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .station-item {
+      width: 100%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: right;
+      color: var(--text);
+      gap: 12px;
+    }
+    .station-item.current {
+      border-color: var(--primary);
+      background: #F1F6F4;
+    }
+    .station-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .station-num {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 50%;
+      background: #EFECE6;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .station-item.current .station-num {
+      background: var(--primary);
+      color: #fff;
+    }
+    .station-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .audio-dot {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .station-count-box {
+      border-right: 1px solid var(--border);
+      padding-right: 12px;
+      min-width: 68px;
+      text-align: center;
+    }
+    .station-count {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .station-count-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .ref-box {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #3E4743;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .audio-status {
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #F4F7F6;
+      color: var(--primary);
+      border: 1px solid #D9E6E1;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .audio-status.empty {
+      background: var(--soft-bg);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .independent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .pill-independent {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .small-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 20, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--primary);
+    }
+    .modal-box p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E2522;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1100;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <h1>مَنْسَك</h1>
+      <div class="hero-badges">
+        <span class="badge-offline" id="offlineBadge">جاهز دون إنترنت</span>
+      </div>
+    </div>
+    <p>رفيق الطائف — عداد الأشواط مستقل تماماً عن سجل تكرار الأدعية والمحطات.</p>
+  </header>
+
+  <main class="container">
+    <section class="install-banner" id="installBanner">
+      <div class="install-banner-text">ثبّت تطبيق مَنْسَك على هاتفك للعمل دون إنترنت وبشاشة كاملة</div>
+      <button class="btn-primary" id="installPwaBtn">تثبيت</button>
+    </section>
+
+    <section class="card">
+      <div class="progress-grid">
+        <div>
+          <div class="progress-label">تقدم الطواف</div>
+          <div class="big-counter"><span id="roundDisplayTop">0</span> / 7</div>
+          <div class="progress-label" style="margin-top:4px;">الأشواط المكتملة</div>
+        </div>
+        <div style="text-align:left;">
+          <div class="progress-label" id="startStateLabel">جاهز للبدء</div>
+          <div class="status-pill" id="currentStationPill">لم تبدأ بعد</div>
+          <div class="progress-label" style="margin-top:6px;">المحطة الحالية</div>
+        </div>
+      </div>
+      <div class="segments" id="progressSegments"></div>
+      <button class="btn-primary" id="startTawafBtn" onclick="startTawaf()">
+        بدء الطواف (بعد تجاوز الحجر الأسود)
+      </button>
+      <div class="wake-row">
+        <span>إبقاء الشاشة مضاءة أثناء الطواف</span>
+        <button class="btn-soft wake-toggle" id="wakeLockBtn" onclick="toggleWakeLock()">غير مفعّل</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">محطات الأدعية وسجل التكرار</h2>
+      <p class="card-desc">
+        اضغط المحطة التي وصلت إليها لتشغيل دعائها يدوياً. عند اختيار المحطة التالية، يُسجّل مرورك بالمحطة السابقة مرة واحدة. إعادة تشغيل الدعاء نفسه لا تزيد الرقم.
+      </p>
+      <div class="stations-list" id="stationsList"></div>
+      <div class="btn-stack">
+        <button class="btn-soft" id="undoTransitionBtn" onclick="undoLastTransition()" disabled>
+          تراجع عن آخر انتقال
+        </button>
+        <button class="btn-soft" id="replayFromListBtn" onclick="replayCurrentAudio()" disabled>
+          إعادة الدعاء الحالي
+        </button>
+      </div>
+    </section>
+
+    <section class="card" id="audioCard">
+      <h2 class="card-title" id="selectedStationTitle">اختر محطة أولاً</h2>
+      <div class="ref-box">
+        <strong>المرجعية الإسماعيلية الفاطمية:</strong><br />
+        ستظهر هنا مادة المحطة بعد اعتماد النصوص الدينية من مرجعية إسماعيلية فاطمية موثوقة.<br />
+        <span style="color:#6A736E; font-size:12.5px;">(يُضاف النص المأثور بعد الاعتماد — الأدعية الصوتية أدناه هي تسجيلك الشخصي بصوتك فقط)</span>
+      </div>
+      <div class="audio-status empty" id="audioStatusBox">
+        <span id="audioStatusText">لا يوجد تسجيل محفوظ لهذه المحطة</span>
+        <span id="audioSizeText"></span>
+      </div>
+      <div class="btn-stack">
+        <button class="btn-primary" id="playAudioBtn" onclick="togglePlayCurrentAudio()" disabled>
+          ▶ تشغيل الدعاء الشخصي
+        </button>
+        <div class="btn-row">
+          <button class="btn-soft" id="stopAudioBtn" onclick="stopAudio()" disabled>
+            إيقاف الصوت
+          </button>
+          <button class="btn-soft" id="replayAudioBtn" onclick="replayCurrentAudio()" disabled>
+            إعادة الدعاء
+          </button>
+        </div>
+        <button class="btn-soft" id="recordAudioBtn" onclick="toggleVoiceRecording()">
+          🔴 تسجيل الدعاء بصوتك مباشرة
+        </button>
+        <label class="file-btn btn-soft" for="audioFileInput" id="importAudioLabel">
+          🎙️ أو استيراد ملف صوتي من الهاتف
+        </label>
+        <input type="file" id="audioFileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" onchange="handleAudioImport(event)" />
+        <button class="btn-danger-outline" id="deleteAudioBtn" onclick="deleteCurrentAudio()" style="display:none;">
+          حذف تسجيل هذه المحطة
+        </button>
+      </div>
+      <p class="small-note">
+        لا يبدأ الدعاء تلقائياً عند الانتقال بين المحطات. يتم حفظ نسخة محلية دائمة من ملف الصوت داخل قاعدة بيانات التطبيق (IndexedDB) للعمل دون إنترنت.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">عداد الأشواط — مستقل عن سجل الأدعية</h2>
+      <div class="independent-header">
+        <span class="pill-independent">مرجع مستقل</span>
+        <div class="big-counter"><span id="roundDisplayBottom">0</span> / 7</div>
+      </div>
+      <p class="card-desc" style="margin-top:-6px;">
+        يمكن تصحيحه يدوياً في أي وقت دون تغيير أرقام تكرار المحطات.
+      </p>
+      <div class="btn-stack">
+        <button class="btn-primary" onclick="openRoundConfirmModal()">
+          طلب احتساب شوط
+        </button>
+        <div class="btn-row">
+          <button class="btn-soft" onclick="adjustRound(-1)">
+            − إنقاص شوط
+          </button>
+          <button class="btn-soft" onclick="adjustRound(1)">
+            + زيادة شوط
+          </button>
+        </div>
+      </div>
+      <p class="small-note">
+        عند طلب احتساب شوط ستظهر خطوة تأكيد ثانية قبل التسجيل. تعديل هذا الرقم لا يغيّر سجل تكرار المحطات مطلقاً.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">إدارة البيانات</h2>
+      <button class="btn-warn" onclick="openResetConfirmModal()">
+        تصفير عداد الطواف والتجربة
+      </button>
+      <p class="small-note" id="storageStatusNote">
+        يعمل التطبيق محلياً دون الحاجة إلى إنترنت ولا يعتمد على GPS.
+      </p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="roundModal">
+    <div class="modal-box">
+      <h3>تأكيد اكتمال الشوط</h3>
+      <p id="roundModalText">هل أنت متأكد من تسجيل اكتمال هذا الشوط؟ لن يؤثر ذلك على سجل مرات المرور بالمحطات.</p>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="confirmAddRound()">نعم، احتسب الشوط</button>
+        <button class="btn-soft" onclick="closeModal('roundModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-box">
+      <h3>تصفير عداد الطواف</h3>
+      <p>سيتم تصفير عداد الأشواط وسجل مرات المرور بالمحطات فقط. ستبقى تسجيلاتك الصوتية المحفوظة سليمة.</p>
+      <div class="btn-row">
+        <button class="btn-danger-outline" onclick="confirmResetCounters()">تصفير العدادات</button>
+        <button class="btn-soft" onclick="closeModal('resetModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STATIONS = [
+      { id: 1, name: "الحجر الأسود" },
+      { id: 2, name: "ما بين الحجر الأسود وباب الكعبة" },
+      { id: 3, name: "باب الكعبة" },
+      { id: 4, name: "الركن العراقي" },
+      { id: 5, name: "الميزاب" },
+      { id: 6, name: "الركن الشامي" },
+      { id: 7, name: "ما بين الركن الشامي واليماني" },
+      { id: 8, name: "الركن اليماني" },
+      { id: 9, name: "ما بين الركن اليماني والحجر الأسود" }
+    ];
+
+    const STATE_KEY = "mansak_offline_state_v2";
+    const DB_NAME = "MansakOfflineAudioDB";
+    const DB_STORE = "stationAudios";
+
+    let db = null;
+    let audioEl = new Audio();
+    let currentBlobUrl = null;
+    let isPlaying = false;
+    let savedAudioMeta = {};
+    let wakeLock = null;
+    let wakeLockDesired = false;
+    let deferredInstallPrompt = null;
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isRecording = false;
+    let activeMicStream = null;
+
+    let state = {
+      started: false,
+      currentStationId: null,
+      rounds: 0,
+      counts: {},
+      history: []
+    };
+
+    function vibrate(ms = 25) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch (e) {}
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById("installBanner").classList.add("show");
+    });
+
+    document.getElementById("installPwaBtn").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === "accepted") {
+        document.getElementById("installBanner").classList.remove("show");
+        showToast("تم بدء تثبيت التطبيق على جهازك");
+      }
+      deferredInstallPrompt = null;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      document.getElementById("installBanner").classList.remove("show");
+      showToast("تم تثبيت تطبيق مَنْسَك بنجاح");
+    });
+
+    async function requestWakeLock() {
+      if (!("wakeLock" in navigator)) {
+        showToast("متصفحك لا يدعم ميزة إبقاء الشاشة مضاءة تلقائياً");
+        wakeLockDesired = false;
+        updateWakeLockUI();
+        return;
+      }
+      try {
+        wakeLock = await navigator.wakeLock.request("screen");
+        wakeLock.addEventListener("release", () => {
+          wakeLock = null;
+          updateWakeLockUI();
+        });
+        updateWakeLockUI();
+      } catch (e) {
+        wakeLockDesired = false;
+        updateWakeLockUI();
+      }
+    }
+
+    async function toggleWakeLock() {
+      if (wakeLockDesired) {
+        wakeLockDesired = false;
+        if (wakeLock) {
+          await wakeLock.release();
+          wakeLock = null;
+        }
+        updateWakeLockUI();
+        showToast("تم إيقاف منع إطفاء الشاشة");
+      } else {
+        wakeLockDesired = true;
+        await requestWakeLock();
+        if (wakeLock) showToast("ستبقى الشاشة مضاءة أثناء الطواف");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && wakeLockDesired && !wakeLock) {
+        requestWakeLock();
+      }
+    });
+
+    function updateWakeLockUI() {
+      const btn = document.getElementById("wakeLockBtn");
+      if (wakeLock && wakeLockDesired) {
+        btn.textContent = "مفعّل ✓";
+        btn.className = "btn-primary wake-toggle";
+      } else {
+        btn.textContent = "غير مفعّل";
+        btn.className = "btn-soft wake-toggle";
+      }
+    }
+
+    async function ensurePersistentStorage() {
+      if (navigator.storage && navigator.storage.persist) {
+        try {
+          const granted = await navigator.storage.persist();
+          if (granted) {
+            document.getElementById("storageStatusNote").textContent =
+              "يعمل التطبيق دون إنترنت، والتخزين الدائم مفعّل لحماية تسجيلاتك الصوتية.";
+          }
+        } catch (e) {}
+      }
+    }
+
+    function initDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(DB_STORE)) {
+            database.createObjectStore(DB_STORE, { keyPath: "stationId" });
+          }
+        };
+        req.onsuccess = (e) => {
+          db = e.target.result;
+          loadAllAudioMeta().then(resolve);
+        };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function loadAllAudioMeta() {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        const tx = db.transaction(DB_STORE, "readonly");
+        const req = tx.objectStore(DB_STORE).getAll();
+        req.onsuccess = () => {
+          savedAudioMeta = {};
+          (req.result || []).forEach(item => {
+            savedAudioMeta[item.stationId] = {
+              name: item.name,
+              size: item.size,
+              type: item.type
+            };
+          });
+          resolve();
+        };
+        req.onerror = () => resolve();
+      });
+    }
+
+    function saveAudioBlob(stationId, blob, fileName, mimeType) {
+      return new Promise((resolve, reject) => {
+        if (!db) return reject(new Error("IndexedDB غير مدعوم"));
+        const tx = db.transaction(DB_STORE, "readwrite");
+        const record = {
+          stationId,
+          blob,
+          name: fileName,
+          size: blob.size,
+          type: mimeType || blob.type || "audio/mpeg",
+          updatedAt: Date.now()
+        };
+        tx.objectStore(DB_STORE).put(record);
+        tx.oncomplete = () => {
+          savedAudioMeta[stationId] = { name: record.name, size: record.size, type: record.type };
+          resolve();
+        };
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function getAudioBlob(stationId) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(null);
+        const tx = db.transaction(DB_STORE, "readonly");
+        const req = tx.objectStore(DB_STORE).get(stationId);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function deleteAudioBlob(stationId) {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).delete(stationId);
+        tx.oncomplete = () => {
+          delete savedAudioMeta[stationId];
+          resolve();
+        };
+        tx.onerror = () => resolve();
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            started: Boolean(parsed.started),
+            currentStationId: parsed.currentStationId || null,
+            rounds: Number(parsed.rounds) || 0,
+            counts: parsed.counts || {},
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        }
+      } catch (e) {}
+      STATIONS.forEach(s => {
+        if (typeof state.counts[s.id] !== "number") state.counts[s.id] = 0;
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function startTawaf() {
+      if (state.started) return;
+      stopAudio();
+      vibrate(35);
+      state.started = true;
+      state.currentStationId = 1;
+      saveState();
+      render();
+      showToast("تم بدء الطواف عند الحجر الأسود");
+      document.getElementById("audioCard").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function selectStation(targetId) {
+      if (isRecording) {
+        showToast("أوقف التسجيل الصوتي أولاً قبل تغيير المحطة");
+        return;
+      }
+      stopAudio();
+      vibrate(25);
+      const prevId = state.currentStationId;
+      if (prevId && prevId !== targetId) {
+        state.counts[prevId] = (state.counts[prevId] || 0) + 1;
+        state.history.push({ fromId: prevId, toId: targetId, incrementedId: prevId });
+      } else if (!prevId) {
+        state.history.push({ fromId: null, toId: targetId, incrementedId: null });
+      }
+      state.started = true;
+      state.currentStationId = targetId;
+      saveState();
+      render();
+      const s = STATIONS.find(x => x.id === targetId);
+      showToast("المحطة الحالية: " + (s ? s.name : ""));
+    }
+
+    function undoLastTransition() {
+      if (state.history.length === 0) return;
+      stopAudio();
+      vibrate(20);
+      const last = state.history.pop();
+      if (last.incrementedId && state.counts[last.incrementedId] > 0) {
+        state.counts[last.incrementedId] -= 1;
+      }
+      state.currentStationId = last.fromId;
+      if (!state.currentStationId && state.history.length === 0) {
+        state.started = false;
+      }
+      saveState();
+      render();
+      showToast("تم التراجع عن آخر انتقال دون تغيير عداد الأشواط");
+    }
+
+    function openRoundConfirmModal() {
+      const next = Math.min(7, state.rounds + 1);
+      document.getElementById("roundModalText").textContent =
+        state.rounds >= 7
+          ? "عداد الأشواط حالياً عند 7/7. يمكنك تعديله يدوياً إذا أردت التصحيح."
+          : `هل أنت متأكد من احتساب الشوط رقم (${next})؟ لن يتأثر سجل مرات المرور بالمحطات.`;
+      document.getElementById("roundModal").classList.add("open");
+    }
+
+    function confirmAddRound() {
+      closeModal("roundModal");
+      if (state.rounds < 7) {
+        vibrate([30, 40, 30]);
+        state.rounds += 1;
+        saveState();
+        render();
+        showToast(`تم تسجيل الشوط ${state.rounds} من 7`);
+      }
+    }
+
+    function adjustRound(delta) {
+      const next = Math.max(0, Math.min(7, state.rounds + delta));
+      if (next !== state.rounds) {
+        vibrate(20);
+        state.rounds = next;
+        saveState();
+        render();
+        showToast(`تم تعديل عداد الأشواط إلى ${state.rounds} / 7`);
+      }
+    }
+
+    function openResetConfirmModal() {
+      document.getElementById("resetModal").classList.add("open");
+    }
+
+    function confirmResetCounters() {
+      closeModal("resetModal");
+      stopAudio();
+      state.started = false;
+      state.currentStationId = null;
+      state.rounds = 0;
+      state.history = [];
+      STATIONS.forEach(s => { state.counts[s.id] = 0; });
+      saveState();
+      render();
+      showToast("تم تصفير العدادات مع بقاء التسجيلات الصوتية محفوظة");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    async function handleAudioImport(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      if (!state.currentStationId) {
+        showToast("اختر محطة أولاً قبل استيراد التسجيل");
+        return;
+      }
+      try {
+        stopAudio();
+        await saveAudioBlob(state.currentStationId, file, file.name, file.type);
+        await ensurePersistentStorage();
+        showToast("تم حفظ التسجيل محلياً في التطبيق");
+        render();
+      } catch (e) {
+        showToast("تعذر حفظ الملف الصوتي في هذا المتصفح");
+      }
+    }
+
+    function getSupportedRecorderMime() {
+      if (!window.MediaRecorder) return "";
+      const candidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"];
+      for (const mime of candidates) {
+        if (MediaRecorder.isTypeSupported(mime)) return mime;
+      }
+      return "";
+    }
+
+    async function toggleVoiceRecording() {
+      if (!state.currentStationId) {
+        showToast("اختر محطة أولاً قبل بدء التسجيل");
+        return;
+      }
+      if (isRecording && mediaRecorder) {
+        mediaRecorder.stop();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        showToast("التسجيل المباشر غير مدعوم هنا — استخدم استيراد ملف صوتي");
+        return;
+      }
+      try {
+        stopAudio();
+        activeMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = getSupportedRecorderMime();
+        mediaRecorder = mimeType
+          ? new MediaRecorder(activeMicStream, { mimeType })
+          : new MediaRecorder(activeMicStream);
+
+        recordedChunks = [];
+        const stationAtStart = state.currentStationId;
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = async () => {
+          isRecording = false;
+          if (activeMicStream) {
+            activeMicStream.getTracks().forEach(t => t.stop());
+            activeMicStream = null;
+          }
+          const finalType = (mediaRecorder && mediaRecorder.mimeType) || "audio/webm";
+          const ext = finalType.includes("mp4") ? "m4a" : finalType.includes("ogg") ? "ogg" : "webm";
+          const blob = new Blob(recordedChunks, { type: finalType });
+          if (blob.size > 0) {
+            await saveAudioBlob(stationAtStart, blob, `تسجيل_محطة_${stationAtStart}.${ext}`, finalType);
+            await ensurePersistentStorage();
+            showToast("تم حفظ التسجيل الصوتي للمحطة");
+          }
+          render();
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        vibrate(30);
+        updateRecordButtonUI();
+      } catch (err) {
+        isRecording = false;
+        updateRecordButtonUI();
+        showToast("يرجى السماح بصلاحية الميكروفون أو استيراد ملف صوتي");
+      }
+    }
+
+    function updateRecordButtonUI() {
+      const btn = document.getElementById("recordAudioBtn");
+      if (isRecording) {
+        btn.className = "btn-recording";
+        btn.textContent = "⏹ إيقاف وحفظ التسجيل الآن";
+      } else {
+        btn.className = "btn-soft";
+        btn.textContent = "🔴 تسجيل الدعاء بصوتك مباشرة";
+      }
+    }
+
+    async function loadAudioForPlayback(stationId) {
+      const record = await getAudioBlob(stationId);
+      if (!record || !record.blob) return false;
+      if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+      currentBlobUrl = URL.createObjectURL(record.blob);
+      audioEl.src = currentBlobUrl;
+      return true;
+    }
+
+    async function togglePlayCurrentAudio() {
+      if (!state.currentStationId) return;
+      if (isPlaying) {
+        audioEl.pause();
+        isPlaying = false;
+        updateAudioButtons();
+        return;
+      }
+      if (!audioEl.src || !currentBlobUrl) {
+        const ok = await loadAudioForPlayback(state.currentStationId);
+        if (!ok) {
+          showToast("لا يوجد تسجيل محفوظ لهذه المحطة");
+          return;
+        }
+      }
+      try {
+        await audioEl.play();
+        isPlaying = true;
+        updateAudioButtons();
+      } catch (e) {
+        showToast("اضغط مرة أخرى لتشغيل الصوت");
+      }
+    }
+
+    async function replayCurrentAudio() {
+      if (!state.currentStationId) return;
+      const ok = await loadAudioForPlayback(state.currentStationId);
+      if (!ok) {
+        showToast("لا يوجد تسجيل محفوظ لهذه المحطة");
+        return;
+      }
+      audioEl.currentTime = 0;
+      try {
+        await audioEl.play();
+        isPlaying = true;
+        updateAudioButtons();
+        showToast("إعادة الدعاء (لا تزيد عداد المرور)");
+      } catch (e) {}
+    }
+
+    function stopAudio() {
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      isPlaying = false;
+      if (currentBlobUrl) {
+        URL.revokeObjectURL(currentBlobUrl);
+        currentBlobUrl = null;
+      }
+      audioEl.removeAttribute("src");
+      updateAudioButtons();
+    }
+
+    async function deleteCurrentAudio() {
+      if (!state.currentStationId) return;
+      stopAudio();
+      await deleteAudioBlob(state.currentStationId);
+      render();
+      showToast("تم حذف تسجيل المحطة");
+    }
+
+    audioEl.onended = () => {
+      isPlaying = false;
+      updateAudioButtons();
+    };
+
+    function formatSize(bytes) {
+      if (!bytes) return "";
+      const mb = bytes / (1024 * 1024);
+      return mb >= 1 ? mb.toFixed(1) + " MB" : Math.round(bytes / 1024) + " KB";
+    }
+
+    function updateAudioButtons() {
+      const sid = state.currentStationId;
+      const meta = sid ? savedAudioMeta[sid] : null;
+      const hasAudio = Boolean(meta);
+      const playBtn = document.getElementById("playAudioBtn");
+      const stopBtn = document.getElementById("stopAudioBtn");
+      const replayBtn = document.getElementById("replayAudioBtn");
+      const replayListBtn = document.getElementById("replayFromListBtn");
+      const deleteBtn = document.getElementById("deleteAudioBtn");
+
+      playBtn.disabled = !hasAudio || isRecording;
+      playBtn.textContent = isPlaying ? "⏸ إيقاف مؤقت" : "▶ تشغيل الدعاء الشخصي";
+      stopBtn.disabled = !hasAudio || isRecording;
+      replayBtn.disabled = !hasAudio || isRecording;
+      replayListBtn.disabled = !hasAudio || isRecording;
+      deleteBtn.style.display = hasAudio ? "inline-flex" : "none";
+      updateRecordButtonUI();
+    }
+
+    function render() {
+      document.getElementById("roundDisplayTop").textContent = state.rounds;
+      document.getElementById("roundDisplayBottom").textContent = state.rounds;
+
+      const segWrap = document.getElementById("progressSegments");
+      segWrap.innerHTML = "";
+      for (let i = 1; i <= 7; i++) {
+        const div = document.createElement("div");
+        div.className = "segment" + (i <= state.rounds ? " active" : "");
+        segWrap.appendChild(div);
+      }
+
+      const startBtn = document.getElementById("startTawafBtn");
+      const startLabel = document.getElementById("startStateLabel");
+      if (state.started) {
+        startBtn.disabled = true;
+        startBtn.textContent = "الطواف جارٍ حالياً";
+        startLabel.textContent = "الطواف نشط";
+      } else {
+        startBtn.disabled = false;
+        startBtn.textContent = "بدء الطواف (بعد تجاوز الحجر الأسود)";
+        startLabel.textContent = "جاهز للبدء";
+      }
+
+      const currentStation = STATIONS.find(s => s.id === state.currentStationId);
+      document.getElementById("currentStationPill").textContent = currentStation
+        ? currentStation.name
+        : "لم تبدأ بعد";
+      document.getElementById("selectedStationTitle").textContent = currentStation
+        ? `${currentStation.id}. ${currentStation.name}`
+        : "اختر محطة أولاً";
+      document.getElementById("undoTransitionBtn").disabled = state.history.length === 0;
+
+      const listEl = document.getElementById("stationsList");
+      listEl.innerHTML = "";
+      STATIONS.forEach(s => {
+        const btn = document.createElement("button");
+        btn.className = "station-item" + (state.currentStationId === s.id ? " current" : "");
+        btn.onclick = () => selectStation(s.id);
+        const hasAudio = Boolean(savedAudioMeta[s.id]);
+        btn.innerHTML = `
+          <div class="station-right">
+            <div class="station-num">${s.id}</div>
+            <div>
+              <div class="station-name">${s.name}</div>
+              ${hasAudio ? '<span class="audio-dot">● تسجيل صوتي محفوظ</span>' : ''}
+            </div>
+          </div>
+          <div class="station-count-box">
+            <div class="station-count">${state.counts[s.id] || 0}</div>
+            <div class="station-count-label">مرات المرور</div>
+          </div>
+        `;
+        listEl.appendChild(btn);
+      });
+
+      const statusBox = document.getElementById("audioStatusBox");
+      const statusText = document.getElementById("audioStatusText");
+      const sizeText = document.getElementById("audioSizeText");
+      const meta = currentStation ? savedAudioMeta[currentStation.id] : null;
+      if (meta) {
+        statusBox.className = "audio-status";
+        statusText.textContent = "محفوظ محلياً: " + meta.name;
+        sizeText.textContent = formatSize(meta.size);
+      } else {
+        statusBox.className = "audio-status empty";
+        statusText.textContent = currentStation
+          ? "لا يوجد تسجيل محفوظ لهذه المحطة"
+          : "اختر محطة لإدارة تسجيلها الصوتي";
+        sizeText.textContent = "";
+      }
+      updateAudioButtons();
+      updateWakeLockUI();
+    }
+
+    function updateOnlineStatus() {
+      const badge = document.getElementById("offlineBadge");
+      badge.textContent = navigator.onLine ? "جاهز دون إنترنت" : "وضع دون إنترنت";
+    }
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+
+    (async function boot() {
+      loadState();
+      await initDB();
+      updateOnlineStatus();
+      render();
+    })();
+  </script>
+</body>
+</html>
